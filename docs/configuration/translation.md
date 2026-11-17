@@ -1,4 +1,24 @@
-# Using Transifex to translate your plugin
+# Translating your plugin
+
+## Local TS files
+
+Without any translation platform, the TS files can be kept in the `i18n` folder of the plugin,
+named `<i18n_resource_name>_<lang>.ts`, one for each language in `translation_languages`.
+
+```bash
+# extract the strings from the plugin into the TS files, and compile them into QM files
+qgis-plugin-ci update-translation --compile
+```
+
+The TS files can then be translated with Qt Linguist.
+
+When packaging or releasing, `--compile-all-ts` compiles the TS files and adds the QM files to the plugin archive:
+
+```bash
+qgis-plugin-ci package 1.0.0 --compile-all-ts
+```
+
+## Transifex
 
 Transifex support is optional. Install it with:
 
